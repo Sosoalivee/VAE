@@ -1,4 +1,3 @@
-
 # Convolutional Variational Autoencoder (VAE) – MNIST
 
 A PyTorch implementation of a Convolutional Variational Autoencoder (VAE) that learns compact latent representations of handwritten digits from the MNIST dataset and generates reconstructed images.
@@ -108,9 +107,11 @@ The total loss is:
 
 The notebook performs an initial 50-epoch training run, then initializes a fresh model and trains it for another 200 epochs.
 
-## Latent Space Mixing
+## Results and Visualization
 
-An additional experiment demonstrates how latent representations can be combined.
+### Latent Space Mixing
+
+An experiment demonstrates how latent representations can be combined to generate a new image.
 
 1. Select two MNIST images.
 2. Encode both images into their latent representations.
@@ -118,9 +119,21 @@ An additional experiment demonstrates how latent representations can be combined
 4. Calculate the average of the two latent vectors.
 5. Pass the mixed latent vector through the decoder.
 
-The generated output is visualized alongside the two original images.
+**Example: Mixing two handwritten digits**
+<img width="691" height="253" alt="Screenshot 2026-12-17 221152" src="https://github.com/user-attachments/assets/2c6b9e14-eab5-4b83-94ee-414d843e612c" />
 
-This demonstrates how latent-space representations can be combined to produce a new image.
+
+![Latent Space Mixing](images/latent-space-mixing.png)
+
+The visualization shows the two original input images and the generated output obtained by averaging their latent vectors. The generated image demonstrates how the decoder can produce a new output from a combination of latent representations.
+
+### Training Observations
+
+- The model was trained using two runs: 50 epochs and 200 epochs.
+- The final training run reported a last-batch loss of approximately 0.0053 at epoch 200.
+- The notebook demonstrates image reconstruction and latent-space mixing.
+
+Note: The reported loss is a training loss value, not a separately measured test-set metric.
 
 ## How to Run
 
@@ -141,17 +154,6 @@ pip install torch torchvision matplotlib
 ```
 
 Open the notebook using Jupyter Notebook or JupyterLab and execute the cells sequentially.
-
-## Results
-
-The notebook demonstrates:
-
-- Training of a convolutional VAE on MNIST.
-- Reconstruction of handwritten digit images.
-- Learning of a 32-dimensional latent representation.
-- Latent-space mixing and image generation.
-
-The final training run reports a last-batch loss of approximately 0.0053 at epoch 200. This is a training loss value, not a separately measured test-set metric.
 
 ## Future Improvements
 
